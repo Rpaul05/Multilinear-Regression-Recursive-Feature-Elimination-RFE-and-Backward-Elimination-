@@ -1,47 +1,87 @@
-# Multilinear Regression (RFE and Backward Elimination)
+# 🏡 House Price Prediction Using Multilinear Regression
 
-Predicting house prices with a multiple linear regression that is small enough to write out as an equation. Recursive Feature Elimination (RFE) shortlists the features, and backward elimination on p-values and VIF removes the ones that are not statistically justified.
+A machine learning project that predicts house prices using **Multiple Linear Regression** with systematic feature selection and statistical analysis.
 
-## Results
+The project explores three regression approaches: a baseline model using all available features, Recursive Feature Elimination (RFE), and a refined model combining RFE with backward elimination. The objective is to build a simpler, interpretable regression model while maintaining reliable prediction performance.
 
-| Model | Features | Test R² | MAE | RMSE |
-|---|---|---|---|---|
-| All features | 13 | 0.646 | 920,393 | 1,234,107 |
-| RFE only | 12 | 0.648 | 913,327 | 1,230,808 |
-| **RFE + backward elimination** | **10** | **0.643** | **924,224** | **1,240,461** |
+## 📌 Project Overview
 
-The final model uses three fewer features with almost no loss in accuracy.
+The dataset contains information about 545 residential properties, including their prices and various property characteristics.
 
-- **Biggest effects:** an extra bathroom (+1.14M), air conditioning (+0.71M) and a preferred area (+0.53M).
-- **Typical error:** about 21% on unseen homes.
-- **Known weakness:** error grows with price, and luxury homes are underestimated. `hotwaterheating` is no longer significant once robust standard errors are used.
+The project uses feature selection techniques to identify the most relevant variables and reduce unnecessary model complexity.
 
-![Actual vs predicted](images/actual_vs_predicted.png)
-![Coefficients](images/coefficients.png)
+### Models Implemented
 
-## Workflow
+- **Baseline Regression:** Multiple Linear Regression using all available features.
+- **RFE:** Recursive Feature Elimination to identify important predictors.
+- **RFE + Backward Elimination:** Further feature reduction using statistical significance (p-values) and Variance Inflation Factor (VIF).
 
-1. **EDA** – price distribution, correlations, amenity premiums
-2. **Train/test split** – 70/30, before any scaling
-3. **Feature engineering** – binary encoding, dummy variables, min-max scaling fitted on training data
-4. **Training** – full OLS baseline
-5. **Tuning** – number of RFE features chosen by 10-fold cross-validation, then backward elimination
-6. **Evaluation** – residual diagnostics and test-set metrics
-7. **Deployment** – explicit equation and a `calculate_price()` function
+## 📊 Model Performance
 
-## Run it
+| Model | Number of Features | Test R² | MAE | RMSE |
+|:---|:---:|---:|---:|---:|
+| Full Feature Model | 13 | 0.646 | 920,393 | 1,234,107 |
+| RFE Model | 12 | 0.648 | 913,327 | 1,230,808 |
+| **Final Selected Model** | **10** | **0.643** | **924,224** | **1,240,461** |
 
-```bash
-pip install -r requirements.txt
-jupyter notebook notebooks/housing_price_regression.ipynb
-```
+The final model achieves a more compact structure by reducing the number of predictors from 13 to 10, with only a small change in predictive performance.
 
-## Structure
+### Key Observations
 
-```
-data/Housing.csv      545 homes, 12 features and price
-notebooks/            the full analysis, with outputs
-images/               figures used in this README
-```
+- **Important Predictors:** Bathrooms, air conditioning, and preferred area show substantial positive associations with house prices.
+- **Prediction Error:** The typical prediction error is approximately 21% on unseen properties.
+- **Model Limitation:** Prediction errors increase for higher-priced properties, with luxury homes tending to be underestimated.
+- **Statistical Significance:** The `hotwaterheating` variable becomes statistically insignificant when robust standard errors are considered.
 
-**Tech stack:** Python, pandas, NumPy, Matplotlib, seaborn, statsmodels, scikit-learn
+## 📈 Visualizations
+
+### Actual vs Predicted Prices
+
+![Actual vs Predicted Prices](images/actual_vs_predicted.png)
+
+### Regression Coefficients
+
+![Regression Coefficients](images/coefficients.png)
+
+## ⚙️ Project Workflow
+
+1. **Exploratory Data Analysis (EDA):** Examining price distributions, feature correlations, and the relationship between amenities and property prices.
+2. **Data Splitting:** Dividing the dataset into training (70%) and testing (30%) sets.
+3. **Preprocessing:** Applying binary encoding, one-hot encoding, and Min-Max scaling.
+4. **Baseline Model:** Building an initial Multiple Linear Regression model using all features.
+5. **Feature Selection:** Applying RFE with 10-fold cross-validation to select relevant predictors.
+6. **Backward Elimination:** Refining the selected features using p-values and VIF.
+7. **Model Evaluation:** Comparing R², MAE, RMSE, and residual diagnostics.
+8. **Prediction:** Deriving the final regression equation and implementing a `calculate_price()` function.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|:---|:---|
+| Python | Programming language |
+| Pandas | Data manipulation |
+| NumPy | Numerical computations |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Statsmodels | OLS regression and statistical analysis |
+| Scikit-learn | Preprocessing, feature selection, and evaluation |
+| Jupyter Notebook | Interactive development and analysis |
+
+## 📁 Project Structure
+
+```text
+Multilinear-Regression-RFE-and-Backward-Elimination/
+│
+├── data/
+│   └── Housing.csv
+│
+├── notebooks/
+│   └── housing_price_regression.ipynb
+│
+├── images/
+│   ├── actual_vs_predicted.png
+│   └── coefficients.png
+│
+├── requirements.txt
+│
+└── README.md
